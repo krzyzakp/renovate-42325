@@ -1,0 +1,16 @@
+repositories:
+  - name: grafana
+    url: https://grafana.github.io/helm-charts
+
+releases:
+  - name: mimir
+    namespace: mimir
+    labels:
+      platform-chili: deploy
+    chart: ./charts
+    version: 0.0.1
+    values:
+      - values.{{  .Environment.Name }}.yaml
+    dependencies:
+    - chart: grafana/mimir-distributed
+      version: "5.8.0"

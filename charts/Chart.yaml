@@ -1,0 +1,4 @@
+apiVersion: v2
+description: keda scalers
+name: scalers
+version: 0.0.1

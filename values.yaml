@@ -1,0 +1,7 @@
+mimir-distributed:
+  # Overrides the chart's name
+  nameOverride: mimir
+  fullnameOverride: mimir
+
+  global:
+    clusterDomain: cluster.com

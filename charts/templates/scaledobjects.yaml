@@ -1,0 +1,32 @@
+{{range .Values.scalers }}
+apiVersion: keda.sh/v1alpha1
+kind: ScaledObject
+metadata:
+  name: {{.name}}
+  {{- if .labels }}
+  labels:
+  {{- toYaml .labels | nindent 4 -}}
+  {{end}}
+spec:
+  scaleTargetRef:
+    name: {{ .target }}
+    apiVersion: {{ .apiVersion | default "apps/v1" }}
+    kind: {{ .kind | default "Deployment" }}
+  pollingInterval: {{ .pullInterval | default 30 }}
+  maxReplicaCount: {{ .maxReplicas }}
+  minReplicaCount: {{ .minReplicas }}
+  cooldownPeriod: {{ .cooldownPeriod | default 300 }}
+  {{- if .advanced }}
+  advanced:
+    restoreToOriginalReplicaCount: {{ .advanced.restoreToOriginalReplicaCount | default false}}
+    horizontalPodAutoscalerConfig:
+      behavior:
+        scaleDown:
+          stabilizationWindowSeconds: {{ .advanced.stabilizationWindowSeconds | default 300 }}
+          policies:
+          {{- toYaml .advanced.policies | nindent 10 }}
+  {{end}}
+  triggers:
+  {{- toYaml .triggers | nindent 2}}
+---
+{{end}}
